@@ -2,8 +2,7 @@
 #include <stdlib.h>
 #include <time.h>
 
-#define FPRINT(floatv) printf("%f\n", (floatv));
-#define PRINT(lead, amount) printf("%s:, %f\n", (lead), (amount));
+#define PRINT(lead, amount) printf("%s:, %d\n", (lead), (amount));
 
 /*
     OUTLINE
@@ -15,10 +14,6 @@
     tip amount  <- calculated
 */
 
-float takePercentage(const float base, const float percentage) {
-    return (base * (percentage/100.0f));
-}
-
 int main(int argc, char *argv[]) {
     if (argc != 3) {    //only want program name, float 1, float 2
         printf("Please put two parameters!");
@@ -27,8 +22,10 @@ int main(int argc, char *argv[]) {
     
 
     //parsing percentage
-    float taxPercentage = strtof(argv[1], NULL);
-    float tipPercentage = strtof(argv[2], NULL);
+    float taxAmount = strtof(argv[1], NULL); //arg[1] = tax
+    taxAmount = taxAmount/100;
+    float tipAmount = strtof(argv[2], NULL); //arg[2] = tip
+    tipAmount = tipAmount/100;
 
     float mealprices[] = { 9.95, 4.55, 13.25, 22.35}; // should meals have names in the code?
     
@@ -37,10 +34,12 @@ int main(int argc, char *argv[]) {
     int index = (rand() % (5));
     
     float mealcost = mealprices[index];
-    float taxAmount = takePercentage(mealcost, taxPercentage);
-    float tipAmount = takePercentage(mealcost, tipPercentage);
+    taxAmount = mealcost * taxAmount;
+    tipAmount = mealcost * tipAmount;
 
-
+    PRINT("Meal Cost:", mealcost)
+    PRINT("Tax Amount:", taxAmount)
+    PRINT("Tip Amount:", tipAmount)
 
     return 0;
 }
