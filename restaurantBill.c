@@ -15,9 +15,8 @@
     tip amount  <- calculated
 */
 
-float takePercentage(const float * base, const float * percentage) {
-    float decimalPercentage = *percentage/100.0f;
-    return (*base * (decimalPercentage));
+float takePercentage(const float base, const float percentage) {
+    return (base * (percentage/100.0f));
 }
 
 int main(int argc, char *argv[]) {
@@ -38,8 +37,10 @@ int main(int argc, char *argv[]) {
     int index = (rand() % (5));
     
     float mealcost = mealprices[index];
-    float taxAmount = takePercentage(&mealcost, &taxPercentage);
-    float tipAmount = takePercentage(&mealcost, &tipPercentage);
+    float taxAmount = takePercentage(mealcost, taxPercentage);
+    float tipAmount = takePercentage(mealcost, tipPercentage);
+
+
 
     return 0;
 }
