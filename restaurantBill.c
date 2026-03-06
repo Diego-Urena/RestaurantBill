@@ -20,7 +20,7 @@ int main() {
     srand(time(NULL));  //changing seed of rand
     float mealprices[] = { 9.95, 4.55, 13.25, 22.35}; // should meals have names in the code?
     
-    int index = (rand() % (6));
+    int index = (rand() % (5));
 
     return 0;
 }
