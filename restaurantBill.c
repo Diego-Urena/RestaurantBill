@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <time.h>
 
-#define PRINT(lead, amount) printf("%s:, %d\n", (lead), (amount));
+#define PRINT(lead, amount) printf("%s:, %.2f\n", (lead), (amount));
 
 /*
     OUTLINE
